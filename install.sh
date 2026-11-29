@@ -31,6 +31,12 @@ main() {
     stop "Creative Assist is open. Quit it first (Creative Assist menu, then Quit), then run this again."
   fi
 
+  # A full build made from the source (the developer's own, no edition.json) is never replaced by a release: the
+  # install command run by mistake on the developer's Mac would swap it for the Sage + Edie edition.
+  if [ -d "$app" ] && [ ! -f "$app/Contents/Resources/app/edition.json" ] && [ -z "${CA_REPLACE_FULL:-}" ]; then
+    stop "$app is a full build of Creative Assist made from its source, so it's left as it is. To try a release on this Mac, set CA_INSTALL_DIR to another folder first."
+  fi
+
   tmp="$(mktemp -d)"
   trap 'rm -rf "$tmp"' EXIT
   if [ -n "${CA_INSTALL_FROM:-}" ]; then

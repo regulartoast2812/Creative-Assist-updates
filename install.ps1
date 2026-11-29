@@ -32,6 +32,12 @@
       Stop-Install "Creative Assist is open. Quit it first (right-click its icon in the taskbar, then Close window), then run this again."
     }
 
+    # A full build made from the source (the developer's own, no edition.json) is never replaced by a release: the
+    # install command run by mistake on the developer's computer would swap it for the Sage + Edie edition.
+    if ((Test-Path (Join-Path $target 'Creative Assist.exe')) -and -not (Test-Path (Join-Path $target 'resources\app\edition.json')) -and -not $env:CA_REPLACE_FULL) {
+      Stop-Install "$target holds a full build of Creative Assist made from its source, so it's left as it is. To try a release on this computer, set CA_INSTALL_DIR to another folder first."
+    }
+
     New-Item -ItemType Directory -Force $work | Out-Null
     $zip = Join-Path $work $asset
     if ($env:CA_INSTALL_FROM) {
