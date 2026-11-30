@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "salt": "6bdb44bcb8bb9e20",
+  "iterations": 300000,
+  "check": "3cb3fa425f74388b3febac0e2a72c2485d6774fdaf749e74a2d7aa920b2e56fc"
+}
